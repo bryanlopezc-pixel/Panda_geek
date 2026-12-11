@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANDA-GEEK | Catálogo y Agendamiento de Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sky: #b9e2fa;
+      --bg-sky-deep: #96cef2;
+      --bg-card: #ffffff;
+      --bg-surface: #eef7fd;
+      --ink: #111318;
+      --ink-soft: #434b5c;
+      --accent-red: #e02424;
+      --accent-red-dark: #a61111;
+      --accent-yellow: #f7c627;
+      --accent-yellow-dark: #c49306;
+      --accent-blue: #15499e;
+      --accent-green: #22c55e;
+      --accent-green-dark: #15803d;
+      --border-thick: 3px solid #111318;
+      --shadow-hard: 4px 4px 0px #111318;
+      --shadow-hard-sm: 2px 2px 0px #111318;
+      --radius-card: 14px;
+      --radius-btn: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-sky);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.55) 0%, transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.45) 0%, transparent 26%),
+        linear-gradient(180deg, #c7e8fc 0%, #b3def9 55%, #a3d4f5 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* HEADER */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(238, 247, 253, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border-thick);
+      box-shadow: 0 3px 0 rgba(17, 19, 24, 0.12);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #c8ebfc;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .brand-title-mini {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: var(--accent-red);
+      text-shadow: 1.5px 1.5px 0 var(--ink);
+      line-height: 1.05;
+    }
+
+    .brand-sub-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: var(--border-thick);
+      border-radius: var(--radius-btn);
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-red {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--ink);
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-width: 2px;
+    }
+
+    .cart-badge {
+      background: var(--accent-red);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      padding: 26px 0 18px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: var(--border-thick);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-mascot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #c8ebfc;
+      border: var(--border-thick);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      max-width: 175px;
+      max-height: 175px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      image-rendering: pixelated;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-mascot-caption {
+      margin-top: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.62rem;
+      color: var(--accent-blue);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .retro-wordmark {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: 1px;
+      color: var(--accent-red);
+      -webkit-text-stroke: 2px var(--ink);
+      text-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .hero-slogan {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      color: var(--ink);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .perk-pill {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    /* CONTROLS & CATEGORIES */
+    .catalog-controls {
+      background: var(--bg-card);
+      border: var(--border-thick);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hard);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-btn);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .stock-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip.active {
+      background: var(--accent-yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tab {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-btn);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .cat-tab:hover {
+      background: var(--bg-surface);
+    }
+
+    .cat-tab.active {
+      background: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* PRODUCT GRID */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 185px;
+      background: var(--bg-surface);
+      border-bottom: var(--border-thick);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .product-badge.pedido {
+      background: var(--accent-yellow);
+      color: var(--ink);
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-cat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      letter-spacing: 0.4px;
+    }
+
+    .product-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .product-footer {
+      padding: 12px 14px 14px;
+      border-top: 2px solid rgba(17, 19, 24, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fafdff;
+    }
+
+    .product-price {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: var(--border-thick);
+      border-radius: 16px;
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-hard);
+    }
+
+    /* DRAWER / CART */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.55);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: #ffffff;
+      border-left: var(--border-thick);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      background: var(--accent-yellow);
+      border-bottom: var(--border-thick);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .drawer-header h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .drawer-body {
+      padding: 16px 18px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .cart-item img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1.25;
+    }
+
+    .cart-item-sub {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-box {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-box h4 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .field-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--accent-yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    /* ADMIN MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.65);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: var(--border-thick);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-bottom: var(--border-thick);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .modal-header h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid rgba(17, 19, 24, 0.14);
+      padding-bottom: 12px;
+    }
+
+    .admin-grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .upload-dropzone {
+      border: 2.5px dashed var(--ink);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .upload-dropzone:hover {
+      background: #dceefb;
+    }
+
+    .upload-preview-img {
+      max-width: 150px;
+      max-height: 130px;
+      object-fit: contain;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      margin: 8px auto 0;
+      display: none;
+    }
+
+    .admin-list-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      margin-bottom: 8px;
+    }
+
+    .admin-list-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .admin-list-left img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .order-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      background: #ffffff;
+      border-top: var(--border-thick);
+      padding: 22px 0;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #ffffff;
+      border: 2px solid var(--accent-yellow);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .hero-mascot-wrap {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#catalogo" class="brand-lockup">
+        <div class="brand-logo-box">
+          <img id="headerPandaLogo" src="./logo-panda.jpg.jpeg" alt="Logo PANDA-GEEK" class="brand-logo-img" />
+        </div>
+        <div>
+          <div class="brand-title-mini">PANDA-GEEK</div>
+          <div class="brand-sub-mini">TU TIENDA GEEK MAS COMPLETA</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="https://wa.me/56949297281" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/panda_geek.1/" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-sm">
+          @PANDA_GEEK.1
+        </a>
+        <button type="button" id="openCartBtn" class="btn btn-red btn-sm">
+          Pedidos <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+        <button type="button" id="openAdminBtn" class="btn btn-sm">
+          Panel Administrador
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1 class="retro-wordmark">PANDA-GEEK</h1>
+          <p class="hero-slogan">TU TIENDA GEEK MAS COMPLETA</p>
+          <p class="hero-desc">
+            Explora nuestro catálogo y agenda tu pedido con delivery o coordinación directa: variedades de ramen, snacks asiáticos, bebestibles variados, ingredientes y productos a pedido, impresiones 3D y confección de cosplays.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalogo" class="btn btn-red">Explorar Catálogo</a>
+            <button type="button" id="heroScheduleBtn" class="btn btn-yellow">Agendar Pedido</button>
+            <a href="https://wa.me/56949297281" target="_blank" rel="noopener noreferrer" class="btn btn-green">+569 49297281</a>
+            <a href="https://www.instagram.com/panda_geek.1/" target="_blank" rel="noopener noreferrer" class="btn">@PANDA_GEEK.1</a>
+          </div>
+          <div class="hero-perks">
+            <span class="perk-pill">Delivery disponible</span>
+            <span class="perk-pill">Encargos y productos a pedido</span>
+            <span class="perk-pill">Impresiones 3D y Cosplays</span>
+          </div>
+        </div>
+
+        <div class="hero-mascot-wrap">
+          <img id="heroPandaLogo" src="./logo-panda.jpg.jpeg" alt="Mascota PANDA-GEEK" class="hero-logo-img" />
+          <div class="hero-mascot-caption">PANDA-GEEK<br />¡HÁBLANOS Y AGENDA!</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" aria-label="Catálogo de productos">
+      <div class="catalog-controls">
+        <div class="controls-top">
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar ramen, snacks, bebestibles, 3D, cosplay..."
+              aria-label="Buscar productos"
+            />
+          </div>
+          <div class="stock-filter-group" id="stockFilterGroup">
+            <button type="button" class="chip active" data-stock="all">Todos</button>
+            <button type="button" class="chip" data-stock="stock">En stock</button>
+            <button type="button" class="chip" data-stock="pedido">A pedido</button>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+      </div>
+
+      <div class="section-heading">
+        <h2 id="activeCategoryHeading">Todos los Productos</h2>
+        <span id="resultsCounter" style="font-weight: 800; font-size: 0.85rem; color: var(--ink-soft);"></span>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <!-- CART & SCHEDULE DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-label="Carrito y agendamiento de pedido">
+      <div class="drawer-header">
+        <h3>Tu Pedido Agendado</h3>
+        <button type="button" id="closeCartBtn" class="btn btn-sm">Cerrar</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItemsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+        <div class="total-bar">
+          <span>Total estimado</span>
+          <span id="cartTotalAmount">$0</span>
+        </div>
+
+        <form id="scheduleOrderForm" class="form-box">
+          <h4>Datos para Agendar</h4>
+
+          <div class="field-group">
+            <label for="clientName">Nombre o apodo *</label>
+            <input type="text" id="clientName" class="field-input" required placeholder="Ej: Valentina / PandaFan" />
+          </div>
+
+          <div class="field-group">
+            <label for="clientPhone">Teléfono / WhatsApp *</label>
+            <input type="tel" id="clientPhone" class="field-input" required placeholder="Ej: +569 1234 5678" />
+          </div>
+
+          <div class="field-group">
+            <label for="deliveryType">Modalidad de entrega *</label>
+            <select id="deliveryType" class="field-select" required>
+              <option value="Delivery">Delivery</option>
+              <option value="Retiro / Coordinar">Retiro / Coordinar punto</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="addressGroup">
+            <label for="deliveryAddress">Dirección o comuna de entrega</label>
+            <input type="text" id="deliveryAddress" class="field-input" placeholder="Calle, número, depto o comuna" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="field-group">
+              <label for="scheduleDate">Fecha deseada *</label>
+              <input type="date" id="scheduleDate" class="field-input" required />
+            </div>
+            <div class="field-group">
+              <label for="scheduleSlot">Horario / bloque *</label>
+              <select id="scheduleSlot" class="field-select" required>
+                <option value="Mañana (10:00 - 13:00)">Mañana (10:00 - 13:00)</option>
+                <option value="Tarde (14:00 - 18:00)">Tarde (14:00 - 18:00)</option>
+                <option value="Noche (18:30 - 21:30)">Noche (18:30 - 21:30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="orderNotes">Detalles extra (talla cosplay, color 3D, sabor o encargo)</label>
+            <textarea id="orderNotes" class="field-textarea" placeholder="Ej: Talla M, filamento negro/morado, o producto especial a pedido..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-green" style="width: 100%; padding: 12px;">
+            Agendar y Enviar a WhatsApp
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-label="Panel de Administración PANDA-GEEK">
+      <div class="modal-header">
+        <h3>Panel Administrador — PANDA-GEEK</h3>
+        <button type="button" id="closeAdminBtn" class="btn btn-sm">Cerrar</button>
+      </div>
+      <div class="modal-body" id="adminModalContent"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img id="footerPandaLogo" src="./logo-panda.jpg.jpeg" alt="Logo PANDA-GEEK" style="width: 44px; height: 44px; object-fit: contain; image-rendering: pixelated; border-radius: 8px; background: #c8ebfc; padding: 2px;" />
+        <div>
+          <strong style="font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem;">PANDA-GEEK</strong>
+          <div style="font-size: 0.8rem; color: var(--ink-soft);">Catálogo y agendamiento de pedidos • Delivery disponible</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <a href="https://wa.me/56949297281" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">+569 49297281</a>
+        <a href="https://www.instagram.com/panda_geek.1/" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-sm">@PANDA_GEEK.1</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = "56949297281";
+    const ADMIN_PASSCODE = "Fabiola2026#";
+
+    const CATEGORIES = [
+      "Variedades de ramen",
+      "Snacks asiáticos",
+      "Bebestibles variados",
+      "Ingredientes y productos a pedido",
+      "Impresiones 3D",
+      "Confección de cosplays"
+    ];
+
+    const DEFAULT_LOGO_URL = "./logo-panda.jpg.jpeg";
+
+    function makePlaceholderImage(label, bgHex, fgHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+        <rect width="400" height="300" fill="${bgHex}"/>
+        <rect x="24" y="24" width="352" height="252" rx="18" fill="#ffffff" stroke="#111318" stroke-width="5"/>
+        <text x="200" y="138" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="24" fill="${fgHex}">PANDA-GEEK</text>
+        <text x="200" y="174" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#111318">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: "prod-1",
+        name: "Ramen Picante Coreano Style",
+        category: "Variedades de ramen",
+        price: 3800,
+        stockType: "stock",
+        description: "Fideos instantáneos estilo asiático con caldo intenso y toque especiado.",
+        image: makePlaceholderImage("VARIEDADES DE RAMEN", "#ffe4e6", "#be123c")
+      },
+      {
+        id: "prod-2",
+        name: "Mochi y Snacks Asiáticos Surtidos",
+        category: "Snacks asiáticos",
+        price: 4200,
+        stockType: "stock",
+        description: "Selección de dulces y galletas importadas para acompañar tus sesiones gamer o anime.",
+        image: makePlaceholderImage("SNACKS ASIÁTICOS", "#fef3c7", "#b45309")
+      },
+      {
+        id: "prod-3",
+        name: "Bebida Frutal / Té Asiático Frío",
+        category: "Bebestibles variados",
+        price: 2900,
+        stockType: "stock",
+        description: "Bebestible refrescante de sabores variados, ideal para acompañar ramen y snacks.",
+        image: makePlaceholderImage("BEBESTIBLES VARIADOS", "#e0f2fe", "#0369a1")
+      },
+      {
+        id: "prod-4",
+        name: "Encargo de Ingredientes y Productos Especiales",
+        category: "Ingredientes y productos a pedido",
+        price: 6500,
+        stockType: "pedido",
+        description: "Salsas, condimentos o productos asiáticos y geek específicos solicitados por encargo.",
+        image: makePlaceholderImage("A PEDIDO / ENCARGO", "#dcfce7", "#15803d")
+      },
+      {
+        id: "prod-5",
+        name: "Figura / Accesorio Impreso en 3D",
+        category: "Impresiones 3D",
+        price: 8900,
+        stockType: "pedido",
+        description: "Pieza impresa en 3D con terminaciones limpias; coordina color y modelo al agendar.",
+        image: makePlaceholderImage("IMPRESIONES 3D", "#ede9fe", "#6d28d9")
+      },
+      {
+        id: "prod-6",
+        name: "Confección y Detalles de Cosplay",
+        category: "Confección de cosplays",
+        price: 25000,
+        stockType: "pedido",
+        description: "Confección y ajustes de prendas o accesorios para cosplay según medidas y referencia.",
+        image: makePlaceholderImage("CONFECCIÓN COSPLAY", "#ffedd5", "#c2410c")
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      products: "panda_geek_products_v2",
+      orders: "panda_geek_orders_v2",
+      logo: "panda_geek_logo_v2"
+    };
+
+    let products = loadProducts();
+    let orders = loadOrders();
+    let logoDataUrl = loadLogo();
+    let cart = [];
+    let activeCategory = "all";
+    let activeStock = "all";
+    let searchQuery = "";
+    let editingProductId = null;
+    let tempProductImage = "";
+    let tempLogoImage = "";
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.products);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...INITIAL_PRODUCTS];
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+      } catch (e) {
+        showToast("No se pudo guardar en almacenamiento local (límite de espacio).");
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.orders);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+      } catch (e) {}
+    }
+
+    function loadLogo() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.logo);
+        if (raw && raw.length > 5) return raw;
+      } catch (e) {}
+      return DEFAULT_LOGO_URL;
+    }
+
+    function applyLogos() {
+      const src = logoDataUrl || DEFAULT_LOGO_URL;
+      ["headerPandaLogo", "heroPandaLogo", "footerPandaLogo"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = src;
+      });
+    }
+
+    function formatCLP(amount) {
+      const num = Number(amount) || 0;
+      return "$" + num.toLocaleString("es-CL");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      const allBtn = `<button type="button" class="cat-tab ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todas las categorías</button>`;
+      const catBtns = CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat ? "active" : "";
+        return `<button type="button" class="cat-tab ${isActive}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join("");
+      tabsEl.innerHTML = allBtn + catBtns;
+
+      tabsEl.querySelectorAll(".cat-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const heading = document.getElementById("activeCategoryHeading");
+      const counter = document.getElementById("resultsCounter");
+
+      heading.textContent = activeCategory === "all" ? "Todos los Productos" : activeCategory;
+
+      const filtered = products.filter((item) => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const matchesStock = activeStock === "all" || item.stockType === activeStock;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesStock && matchesQuery;
+      });
+
+      counter.textContent = `${filtered.length} producto${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3 style="font-family: 'Chakra Petch', sans-serif; margin-bottom: 8px;">No encontramos productos con ese filtro</h3>
+            <p style="color: var(--ink-soft); margin-bottom: 14px;">Prueba limpiando la búsqueda o cambiando de categoría.</p>
+            <button type="button" id="resetFiltersBtn" class="btn btn-yellow">Restablecer filtros</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activeCategory = "all";
+            activeStock = "all";
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            document.querySelectorAll("#stockFilterGroup .chip").forEach((c) => {
+              c.classList.toggle("active", c.dataset.stock === "all");
+            });
+            renderCategoryTabs();
+            renderProducts();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const badgeLabel = item.stockType === "pedido" ? "A pedido" : "En stock";
+          const badgeClass = item.stockType === "pedido" ? "product-badge pedido" : "product-badge";
+          return `
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <span class="${badgeClass}">${badgeLabel}</span>
+                <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
+              </div>
+              <div class="product-body">
+                <span class="product-cat-label">${escapeHtml(item.category)}</span>
+                <h3 class="product-title">${escapeHtml(item.name)}</h3>
+                <p class="product-desc">${escapeHtml(item.description)}</p>
+              </div>
+              <div class="product-footer">
+                <span class="product-price">${formatCLP(item.price)}</span>
+                <button type="button" class="btn btn-red btn-sm add-to-cart-btn" data-id="${escapeHtml(item.id)}">
+                  + Agendar
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToCart(btn.dataset.id);
+        });
+      });
+    }
+
+    function addToCart(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: Number(prod.price) || 0,
+          stockType: prod.stockType,
+          image: prod.image,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`"${prod.name}" agregado al pedido`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex((c) => c.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.qty * (Number(item.price) || 0), 0);
+
+      document.getElementById("cartCountBadge").textContent = String(totalItems);
+      document.getElementById("cartTotalAmount").textContent = formatCLP(totalPrice);
+
+      const listEl = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align: center; padding: 18px; background: var(--bg-surface); border: 2px dashed var(--ink); border-radius: 12px;">
+            <p style="font-weight: 700; color: var(--ink-soft);">Aún no has agregado productos a tu pedido.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" />
+            <div class="cart-item-info">
+              <div class="cart-item-title">${escapeHtml(item.name)}</div>
+              <div class="cart-item-sub">${formatCLP(item.price)} c/u ${item.stockType === "pedido" ? "• A pedido" : ""}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" data-id="${escapeHtml(item.id)}" data-delta="-1">-</button>
+              <span style="font-weight: 800; min-width: 18px; text-align: center;">${item.qty}</span>
+              <button type="button" class="qty-btn" data-id="${escapeHtml(item.id)}" data-delta="1">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      listEl.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          changeCartQty(btn.dataset.id, Number(btn.dataset.delta));
+        });
+      });
+    }
+
+    function openDrawer() {
+      const dateInput = document.getElementById("scheduleDate");
+      if (!dateInput.value) {
+        const today = new Date();
+        dateInput.value = today.toISOString().split("T")[0];
+      }
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("cartDrawer").setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("scheduleOrderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast("Agrega al menos un producto antes de agendar.");
+        return;
+      }
+
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const deliveryType = document.getElementById("deliveryType").value;
+      const address = document.getElementById("deliveryAddress").value.trim();
+      const date = document.getElementById("scheduleDate").value;
+      const slot = document.getElementById("scheduleSlot").value;
+      const notes = document.getElementById("orderNotes").value.trim();
+      const total = cart.reduce((acc, item) => acc + item.qty * (Number(item.price) || 0), 0);
+
+      const newOrder = {
+        id: "ORD-" + Date.now().toString().slice(-6),
+        createdAt: new Date().toLocaleString("es-CL"),
+        clientName: name,
+        clientPhone: phone,
+        deliveryType,
+        address: address || "Por coordinar",
+        date,
+        slot,
+        notes: notes || "-",
+        total,
+        status: "Agendado",
+        items: cart.map((c) => ({ name: c.name, qty: c.qty, price: c.price, stockType: c.stockType }))
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      const lines = [
+        `*NUEVO PEDIDO AGENDADO - PANDA-GEEK* (${newOrder.id})`,
+        `• *Cliente:* ${name}`,
+        `• *Teléfono:* ${phone}`,
+        `• *Entrega:* ${deliveryType}${address ? ` (${address})` : ""}`,
+        `• *Fecha / Horario:* ${date} — ${slot}`,
+        "",
+        "*Detalle del pedido:*",
+        ...cart.map((c) => `- ${c.qty}x ${c.name} (${formatCLP(c.price * c.qty)})`),
+        "",
+        `*Total estimado:* ${formatCLP(total)}`,
+        `• *Notas:* ${notes || "Sin notas adicionales"}`
+      ];
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      closeDrawer();
+      showToast("Pedido agendado. Abriendo WhatsApp...");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // ADMIN PANEL LOGIC
+    function openAdmin() {
+      editingProductId = null;
+      tempProductImage = "";
+      tempLogoImage = "";
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("adminModal").setAttribute("aria-hidden", "false");
+      renderAdminLogin();
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.remove("open");
+      document.getElementById("adminModal").setAttribute("aria-hidden", "true");
+    }
+
+    function renderAdminLogin() {
+      const container = document.getElementById("adminModalContent");
+      container.innerHTML = `
+        <form id="adminAuthForm" style="max-width: 380px; margin: 12px auto; display: flex; flex-direction: column; gap: 12px;">
+          <p style="font-size: 0.9rem; color: var(--ink-soft);">
+            Acceso exclusivo para administradores de PANDA-GEEK.
+          </p>
+          <div class="field-group">
+            <label for="adminPassInput">Contraseña</label>
+            <input type="password" id="adminPassInput" class="field-input" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-red" style="width: 100%;">Ingresar</button>
+        </form>
+      `;
+
+      document.getElementById("adminAuthForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pass = document.getElementById("adminPassInput").value;
+        if (pass === ADMIN_PASSCODE) {
+          renderAdminDashboard("products");
+        } else {
+          showToast("Contraseña incorrecta.");
+        }
+      });
+    }
+
+    function renderAdminDashboard(activeTab = "products") {
+      const container = document.getElementById("adminModalContent");
+      container.innerHTML = `
+        <div class="admin-tabs">
+          <button type="button" class="chip ${activeTab === "products" ? "active" : ""}" data-tab="products">Productos y Fotos</button>
+          <button type="button" class="chip ${activeTab === "orders" ? "active" : ""}" data-tab="orders">Pedidos Agendados (${orders.length})</button>
+          <button type="button" class="chip ${activeTab === "logo" ? "active" : ""}" data-tab="logo">Logo Panda</button>
+        </div>
+        <div id="adminTabBody"></div>
+      `;
+
+      container.querySelectorAll(".admin-tabs .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderAdminDashboard(btn.dataset.tab);
+        });
+      });
+
+      if (activeTab === "products") renderAdminProductsTab();
+      if (activeTab === "orders") renderAdminOrdersTab();
+      if (activeTab === "logo") renderAdminLogoTab();
+    }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAdminProductsTab() {
+      const body = document.getElementById("adminTabBody");
+      const currentEdit = editingProductId ? products.find((p) => p.id === editingProductId) : null;
+      if (currentEdit && !tempProductImage) {
+        tempProductImage = currentEdit.image;
+      }
+
+      body.innerHTML = `
+        <form id="productEditorForm" class="form-box" style="margin-bottom: 18px;">
+          <h4>${currentEdit ? "Editar Producto" : "Agregar Nuevo Producto"}</h4>
+          <div class="admin-grid-form">
+            <div class="field-group">
+              <label for="prodName">Nombre del producto *</label>
+              <input type="text" id="prodName" class="field-input" required value="${currentEdit ? escapeHtml(currentEdit.name) : ""}" placeholder="Ej: Ramen Buldak Queso" />
+            </div>
+            <div class="field-group">
+              <label for="prodCategory">Categoría *</label>
+              <select id="prodCategory" class="field-select" required>
+                ${CATEGORIES.map((c) => `<option value="${escapeHtml(c)}" ${currentEdit && currentEdit.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="prodPrice">Precio (CLP) *</label>
+              <input type="number" id="prodPrice" class="field-input" min="0" step="100" required value="${currentEdit ? currentEdit.price : ""}" placeholder="Ej: 4500" />
+            </div>
+            <div class="field-group">
+              <label for="prodStock">Disponibilidad *</label>
+              <select id="prodStock" class="field-select" required>
+                <option value="stock" ${currentEdit && currentEdit.stockType === "stock" ? "selected" : ""}>En stock</option>
+                <option value="pedido" ${currentEdit && currentEdit.stockType === "pedido" ? "selected" : ""}>A pedido</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="prodDesc">Descripción *</label>
+            <textarea id="prodDesc" class="field-textarea" required placeholder="Describe sabor, tamaño, material 3D o detalles de cosplay...">${currentEdit ? escapeHtml(currentEdit.description) : ""}</textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Foto del producto (subir desde tu dispositivo)</label>
+            <label for="prodPhotoInput" class="upload-dropzone">
+              <div style="font-weight: 800; font-size: 0.86rem;">Haz clic aquí para elegir una foto del producto</div>
+              <div style="font-size: 0.76rem; color: var(--ink-soft);">JPG, PNG o WEBP (se optimiza automáticamente)</div>
+              <img id="prodPhotoPreview" class="upload-preview-img" src="${tempProductImage || ""}" style="display: ${tempProductImage ? "block" : "none"};" alt="Vista previa producto" />
+            </label>
+            <input type="file" id="prodPhotoInput" accept="image/*" style="display: none;" />
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+            <button type="submit" class="btn btn-green">${currentEdit ? "Guardar Cambios" : "Publicar en Catálogo"}</button>
+            ${currentEdit ? `<button type="button" id="cancelEditProdBtn" class="btn">Cancelar edición</button>` : ""}
+          </div>
+        </form>
+
+        <h4 style="font-family: 'Chakra Petch', sans-serif; margin-bottom: 10px;">Productos en el Catálogo (${products.length})</h4>
+        <div id="adminProductsList">
+          ${products
+            .map(
+              (p) => `
+              <div class="admin-list-item">
+                <div class="admin-list-left">
+                  <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+                  <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">${escapeHtml(p.name)}</div>
+                    <div style="font-size: 0.76rem; color: var(--ink-soft); font-weight: 700;">
+                      ${escapeHtml(p.category)} • ${formatCLP(p.price)} • ${p.stockType === "pedido" ? "A pedido" : "En stock"}
+                    </div>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="btn btn-yellow btn-sm edit-prod-btn" data-id="${escapeHtml(p.id)}">Editar</button>
+                  <button type="button" class="btn btn-red btn-sm del-prod-btn" data-id="${escapeHtml(p.id)}">Borrar</button>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+
+      document.getElementById("prodPhotoInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          tempProductImage = await compressImageFile(file, 800, 0.84);
+          const preview = document.getElementById("prodPhotoPreview");
+          preview.src = tempProductImage;
+          preview.style.display = "block";
+          showToast("Foto cargada correctamente.");
+        } catch (err) {
+          showToast("No se pudo leer la imagen.");
+        }
+      });
+
+      document.getElementById("productEditorForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("prodName").value.trim();
+        const category = document.getElementById("prodCategory").value;
+        const price = Number(document.getElementById("prodPrice").value) || 0;
+        const stockType = document.getElementById("prodStock").value;
+        const description = document.getElementById("prodDesc").value.trim();
+        const image = tempProductImage || makePlaceholderImage(category.toUpperCase(), "#eef7fd", "#15499e");
+
+        if (editingProductId) {
+          const idx = products.findIndex((p) => p.id === editingProductId);
+          if (idx !== -1) {
+            products[idx] = { ...products[idx], name, category, price, stockType, description, image };
+          }
+          showToast("Producto actualizado.");
+        } else {
+          products.unshift({
+            id: "prod-" + Date.now(),
+            name,
+            category,
+            price,
+            stockType,
+            description,
+            image
+          });
+          showToast("Producto agregado al catálogo.");
+        }
+
+        editingProductId = null;
+        tempProductImage = "";
+        saveProducts();
+        renderProducts();
+        renderAdminProductsTab();
+      });
+
+      const cancelBtn = document.getElementById("cancelEditProdBtn");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          editingProductId = null;
+          tempProductImage = "";
+          renderAdminProductsTab();
+        });
+      }
+
+      body.querySelectorAll(".edit-prod-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          editingProductId = btn.dataset.id;
+          tempProductImage = "";
+          renderAdminProductsTab();
+        });
+      });
+
+      body.querySelectorAll(".del-prod-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          products = products.filter((p) => p.id !== btn.dataset.id);
+          saveProducts();
+          renderProducts();
+          renderAdminProductsTab();
+          showToast("Producto eliminado.");
+        });
+      });
+    }
+
+    function renderAdminOrdersTab() {
+      const body = document.getElementById("adminTabBody");
+      if (orders.length === 0) {
+        body.innerHTML = `<p style="color: var(--ink-soft); font-weight: 600;">Aún no hay pedidos agendados registrados en este dispositivo.</p>`;
+        return;
+      }
+
+      body.innerHTML = orders
+        .map(
+          (ord) => `
+          <div class="order-card">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+              <strong>${escapeHtml(ord.id)} • ${escapeHtml(ord.clientName)} (${escapeHtml(ord.clientPhone)})</strong>
+              <span class="chip active" style="padding: 2px 10px; font-size: 0.74rem;">${escapeHtml(ord.status)}</span>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 6px;">
+              <strong>Fecha/Hora:</strong> ${escapeHtml(ord.date)} — ${escapeHtml(ord.slot)} | <strong>Entrega:</strong> ${escapeHtml(ord.deliveryType)} (${escapeHtml(ord.address)})
+            </div>
+            <ul style="margin-left: 18px; font-size: 0.84rem; margin-bottom: 6px;">
+              ${ord.items.map((i) => `<li>${i.qty}x ${escapeHtml(i.name)} — ${formatCLP(i.price * i.qty)}</li>`).join("")}
+            </ul>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <strong>Total: ${formatCLP(ord.total)}</strong>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn btn-green btn-sm complete-order-btn" data-id="${escapeHtml(ord.id)}">Marcar Confirmado</button>
+                <button type="button" class="btn btn-red btn-sm del-order-btn" data-id="${escapeHtml(ord.id)}">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      body.querySelectorAll(".complete-order-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = orders.find((o) => o.id === btn.dataset.id);
+          if (target) {
+            target.status = "Confirmado";
+            saveOrders();
+            renderAdminOrdersTab();
+            showToast("Pedido marcado como confirmado.");
+          }
+        });
+      });
+
+      body.querySelectorAll(".del-order-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          orders = orders.filter((o) => o.id !== btn.dataset.id);
+          saveOrders();
+          renderAdminDashboard("orders");
+          showToast("Pedido eliminado.");
+        });
+      });
+    }
+
+    function renderAdminLogoTab() {
+      const body = document.getElementById("adminTabBody");
+      body.innerHTML = `
+        <div class="form-box">
+          <h4>Logo del Panda en la Tienda</h4>
+          <p style="font-size: 0.85rem; color: var(--ink-soft);">
+            La tienda utiliza la imagen del panda por defecto. Si deseas reemplazarla por otra imagen desde tu dispositivo, súbela aquí.
+          </p>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 8px 0;">
+            <img src="${tempLogoImage || logoDataUrl || DEFAULT_LOGO_URL}" alt="Logo actual" style="width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 10px; background: #c8ebfc; padding: 4px;" />
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <label for="logoFileInput" class="btn btn-yellow btn-sm">Subir imagen de logo</label>
+              <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+              <button type="button" id="resetDefaultLogoBtn" class="btn btn-sm">Restablecer logo por defecto</button>
+            </div>
+          </div>
+          <div>
+            <button type="button" id="saveLogoBtn" class="btn btn-green">Guardar Logo en la Web</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("logoFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          tempLogoImage = await compressImageFile(file, 480, 0.92);
+          renderAdminLogoTab();
+          showToast("Imagen cargada. Haz clic en Guardar Logo.");
+        } catch (err) {
+          showToast("No se pudo cargar la imagen.");
+        }
+      });
+
+      document.getElementById("saveLogoBtn").addEventListener("click", () => {
+        logoDataUrl = tempLogoImage || logoDataUrl || DEFAULT_LOGO_URL;
+        tempLogoImage = "";
+        try {
+          localStorage.setItem(STORAGE_KEYS.logo, logoDataUrl);
+        } catch (e) {}
+        applyLogos();
+        showToast("Logo actualizado en toda la web.");
+      });
+
+      document.getElementById("resetDefaultLogoBtn").addEventListener("click", () => {
+        logoDataUrl = DEFAULT_LOGO_URL;
+        tempLogoImage = "";
+        try {
+          localStorage.removeItem(STORAGE_KEYS.logo);
+        } catch (e) {}
+        applyLogos();
+        renderAdminLogoTab();
+        showToast("Logo por defecto restablecido.");
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Event bindings
+    document.getElementById("openCartBtn").addEventListener("click", openDrawer);
+    document.getElementById("heroScheduleBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
+    document.getElementById("cartDrawer").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeDrawer();
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+    document.getElementById("closeAdminBtn").addEventListener("click", closeAdmin);
+    document.getElementById("adminModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeAdmin();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll("#stockFilterGroup .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#stockFilterGroup .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeStock = chip.dataset.stock;
+        renderProducts();
+      });
+    });
+
+    // Init
+    applyLogos();
+    renderCategoryTabs();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
