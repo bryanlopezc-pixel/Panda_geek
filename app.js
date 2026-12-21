@@ -103,7 +103,7 @@ const INITIAL_PRODUCTS = [
     }
 ];
 
-const OFFICIAL_PANDA_LOGO_SRC = 'image_generation_content/5171817083139570221';
+const OFFICIAL_PANDA_LOGO_SRC = 'logo-panda.jpg';
 
 let appState = {
     products: [],
