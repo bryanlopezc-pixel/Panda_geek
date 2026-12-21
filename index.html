@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>PANDA-GEEK | Tu Tienda Geek Más Completa</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                        slab: ['"Alfa Slab One"', 'serif'],
+                    },
+                    colors: {
+                        panda: {
+                            sky: '#bce6ff',
+                            skyLight: '#eaf7ff',
+                            red: '#d92323',
+                            redDark: '#a81818',
+                            green: '#38a83c',
+                            greenDark: '#287d2b',
+                            yellow: '#f5b800',
+                            yellowDark: '#d49d00',
+                            dark: '#141417',
+                            glasses: '#113c8a'
+                        }
+                    },
+                    boxShadow: {
+                        'retro': '4px 4px 0px 0px #141417',
+                        'retro-sm': '2px 2px 0px 0px #141417',
+                        'retro-lg': '6px 6px 0px 0px #141417',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+    <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-panda-dark">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+            <a href="#inicio" onclick="resetFilters()" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div id="header-mascot-slot" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl retro-border-thin bg-panda-skyLight overflow-hidden flex items-center justify-center"></div>
+                <div class="min-w-0">
+                    <span class="panda-wordmark text-lg sm:text-2xl md:text-3xl block leading-none truncate">PANDA-GEEK</span>
+                    <span class="text-[9px] sm:text-[11px] font-extrabold italic text-panda-dark tracking-wider uppercase block mt-0.5 truncate">
+                        TU TIENDA GEEK MAS COMPLETA
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="https://wa.me/56949297281?text=Hola%20PANDA-GEEK!%20Quisiera%20hacer%20una%20consulta."
+                   target="_blank" rel="noopener noreferrer"
+                   class="hidden lg:inline-flex items-center gap-1.5 bg-panda-green hover:bg-panda-greenDark text-white font-bold text-xs px-3 py-2 rounded-xl retro-btn">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>+569 49297281</span>
+                </a>
+
+                <button type="button" onclick="openAdminModal()"
+                        class="inline-flex items-center gap-1 bg-panda-yellow hover:bg-panda-yellowDark text-panda-dark font-extrabold text-xs px-2.5 sm:px-3 py-2 rounded-xl retro-btn"
+                        title="Panel Administrador">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <button type="button" onclick="toggleCart(true)"
+                        class="inline-flex items-center gap-1.5 bg-panda-red hover:bg-panda-redDark text-white font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl retro-btn">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    <span class="hidden xs:inline">Pedido</span>
+                    <span id="cart-badge" class="bg-panda-yellow text-panda-dark font-pixel text-[10px] px-1.5 py-0.5 rounded border-2 border-panda-dark">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero-sky-bg border-b-4 border-panda-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-11">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full retro-border-thin shadow-retro-sm max-w-full">
+                        <span class="w-2.5 h-2.5 rounded-full bg-panda-green animate-ping shrink-0"></span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-panda-dark truncate">
+                            Hablános por interno • Realizamos Delivery
+                        </span>
+                    </div>
+
+                    <h1 class="panda-wordmark-hero text-3xl sm:text-5xl lg:text-6xl leading-none py-1 break-words">
+                        PANDA-GEEK
+                    </h1>
+
+                    <p class="text-sm sm:text-lg font-extrabold italic uppercase tracking-wide text-panda-dark">
+                        TU TIENDA GEEK MAS COMPLETA 🍜🎮✨
+                    </p>
+
+                    <p class="text-xs sm:text-base text-zinc-800 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        Variedades de ramen, snacks asiáticos, bebestibles variados, ingredientes a pedido, impresiones 3D y confección de cosplays a medida.
+                    </p>
+
+                    <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 w-full">
+                        <a href="#catalogo"
+                           class="inline-flex items-center justify-center gap-2 bg-panda-red hover:bg-panda-redDark text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl retro-btn max-w-full">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 shrink-0"></i>
+                            <span>Ver Catálogo</span>
+                        </a>
+
+                        <a href="https://wa.me/56949297281?text=Hola%20PANDA-GEEK!%20Quiero%20hacer%20un%20pedido."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-50 text-panda-dark font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl retro-btn max-w-full">
+                            <span class="w-5 h-5 rounded-md bg-panda-green text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span>+569 49297281</span>
+                        </a>
+
+                        <a href="https://instagram.com/PANDA_GEEK.1"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-50 text-panda-dark font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl retro-btn max-w-full">
+                            <span class="w-5 h-5 rounded-md bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span>@PANDA_GEEK.1</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center w-full">
+                    <div class="bg-white p-4 sm:p-6 rounded-3xl retro-border shadow-retro-lg w-full max-w-md relative animate-float">
+                        <div class="absolute -top-3.5 -left-2.5 w-8 h-8 sm:w-9 sm:h-9 bg-panda-yellow retro-border-thin rounded-lg flex items-center justify-center font-pixel text-panda-dark text-xs shadow-retro-sm">?</div>
+                        <div class="absolute -bottom-3.5 -right-2.5 w-8 h-8 sm:w-9 sm:h-9 bg-panda-yellow retro-border-thin rounded-lg flex items-center justify-center font-pixel text-panda-dark text-xs shadow-retro-sm">?</div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 bg-panda-skyLight rounded-2xl retro-border-thin overflow-hidden flex items-center justify-center">
+                                <div id="hero-mascot-slot" class="w-full h-full flex items-center justify-center"></div>
+                            </div>
+
+                            <div class="space-y-2 min-w-0 flex-1">
+                                <span class="inline-block bg-panda-yellow text-panda-dark font-pixel text-[9px] px-2 py-1 rounded border border-panda-dark">
+                                    AGENDA TU PEDIDO
+                                </span>
+                                <h2 class="font-extrabold text-base sm:text-lg text-panda-dark leading-tight">
+                                    Arma tu carrito geek
+                                </h2>
+                                <p class="text-xs text-zinc-600 leading-relaxed">
+                                    Elige tus productos, selecciona fecha de delivery o retiro y envía tu resumen directo a nuestro WhatsApp.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-3 w-full bg-panda-green border-t-2 border-panda-dark"></div>
+    </section>
+
+    <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-10">
+        <div class="bg-white p-3.5 sm:p-5 rounded-2xl retro-border shadow-retro mb-7 space-y-4">
+            <div class="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" placeholder="Buscar ramen, pocky, bebidas, figuras 3D, cosplays..."
+                           oninput="handleSearch(this.value)"
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl retro-border-thin bg-panda-skyLight/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-panda-red font-medium text-xs sm:text-sm">
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <label for="stock-filter" class="text-xs font-extrabold uppercase text-zinc-600">Estado:</label>
+                    <select id="stock-filter" onchange="handleStockFilter(this.value)"
+                            class="flex-1 md:flex-initial px-3 py-2.5 rounded-xl retro-border-thin bg-white font-bold text-xs sm:text-sm focus:outline-none">
+                        <option value="all">Todos</option>
+                        <option value="En stock">🟢 En stock</option>
+                        <option value="A pedido">🟡 A pedido</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-0.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2.5">
+                <div class="w-3 h-6 bg-panda-red rounded-sm border border-panda-dark shrink-0"></div>
+                <h2 id="current-category-title" class="font-extrabold text-lg sm:text-2xl text-panda-dark">Todos los Productos</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="sync-status" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-panda-skyLight border border-panda-dark text-panda-dark">Cargando...</span>
+                <span id="products-count" class="text-xs font-extrabold bg-white px-3 py-1 rounded-full retro-border-thin">0 productos</span>
+            </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <div id="empty-state" class="hidden bg-white rounded-3xl retro-border shadow-retro p-8 text-center max-w-md mx-auto my-8 space-y-4">
+            <div class="w-14 h-14 bg-panda-sky rounded-2xl retro-border-thin mx-auto flex items-center justify-center">
+                <i data-lucide="search-x" class="w-7 h-7 text-panda-dark"></i>
+            </div>
+            <h3 class="font-extrabold text-lg">No encontramos productos</h3>
+            <p class="text-xs sm:text-sm text-zinc-600">Prueba buscando otro término o vuelve a ver todas las categorías.</p>
+            <button type="button" onclick="resetFilters()" class="bg-panda-yellow text-panda-dark font-extrabold text-xs px-5 py-2.5 rounded-xl retro-btn">
+                Ver todo el catálogo
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-panda-dark text-white border-t-4 border-panda-green mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-center">
+                <div class="flex items-center gap-3.5">
+                    <div id="footer-mascot-slot" class="w-14 h-14 bg-panda-sky/15 rounded-2xl overflow-hidden border border-zinc-700 shrink-0 flex items-center justify-center"></div>
+                    <div class="space-y-1">
+                        <span class="font-slab text-xl tracking-wider text-panda-red block">PANDA-GEEK</span>
+                        <p class="text-[11px] font-bold italic text-panda-sky uppercase">Tu tienda geek más completa</p>
+                        <p class="text-xs text-zinc-300">Ramen, snacks asiáticos, bebestibles, impresiones 3D y confección de cosplays.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <p class="font-bold text-panda-yellow uppercase text-xs tracking-wider">Contacto Directo & Delivery</p>
+                    <p class="flex items-center gap-2 text-zinc-200">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-panda-green shrink-0"></i>
+                        WhatsApp: <a href="https://wa.me/56949297281" target="_blank" rel="noopener noreferrer" class="underline hover:text-panda-sky">+569 49297281</a>
+                    </p>
+                    <p class="flex items-center gap-2 text-zinc-200">
+                        <i data-lucide="instagram" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                        Instagram: <a href="https://instagram.com/PANDA_GEEK.1" target="_blank" rel="noopener noreferrer" class="underline hover:text-panda-sky">@PANDA_GEEK.1</a>
+                    </p>
+                </div>
+
+                <div class="md:text-right space-y-2">
+                    <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold px-4 py-2.5 rounded-xl border border-zinc-600 transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-panda-yellow"></i>
+                        Panel Administrador
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DRAWER CARRITO -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white z-50 border-l-4 border-panda-dark transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 bg-panda-sky border-b-4 border-panda-dark flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 bg-panda-red text-white rounded-xl retro-border-thin flex items-center justify-center shrink-0">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-extrabold text-base sm:text-lg text-panda-dark leading-none truncate">Tu Pedido Geek</h2>
+                    <span class="text-xs font-semibold text-zinc-700 block truncate">Agenda y envía por WhatsApp</span>
+                </div>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 bg-white rounded-xl retro-border-thin flex items-center justify-center hover:bg-zinc-100 shrink-0">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="hidden space-y-4 pt-4 border-t-2 border-dashed border-zinc-300">
+                <div class="flex items-center gap-2">
+                    <span class="bg-panda-yellow text-panda-dark font-pixel text-[9px] px-2 py-1 rounded border border-panda-dark">PASO 2</span>
+                    <h3 class="font-extrabold text-sm sm:text-base text-panda-dark">Datos para Agendar Pedido</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Tu Nombre *</label>
+                        <input type="text" id="order-name" required placeholder="Ej: Camila Soto"
+                               class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm focus:outline-none focus:ring-2 focus:ring-panda-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Tu Teléfono / WhatsApp *</label>
+                        <input type="tel" id="order-phone" required placeholder="Ej: +569 1234 5678"
+                               class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm focus:outline-none focus:ring-2 focus:ring-panda-red">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Modalidad de Entrega *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="deliveryType" value="Delivery" checked onchange="toggleAddressField(true)" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl retro-border-thin text-center font-bold text-xs peer-checked:bg-panda-green peer-checked:text-white transition">
+                                🛵 Delivery
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="deliveryType" value="Retiro / Coordinar" onchange="toggleAddressField(false)" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl retro-border-thin text-center font-bold text-xs peer-checked:bg-panda-green peer-checked:text-white transition">
+                                🤝 Retiro / Coordinar
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="address-field-wrapper">
+                    <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Dirección o Comuna de Entrega *</label>
+                    <input type="text" id="order-address" required placeholder="Ej: Puente Alto, Av. Concha y Toro 1234"
+                           class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm focus:outline-none focus:ring-2 focus:ring-panda-red">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Fecha Deseada *</label>
+                        <input type="date" id="order-date" required
+                               class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm focus:outline-none focus:ring-2 focus:ring-panda-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Bloque Horario *</label>
+                        <select id="order-time" required class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm bg-white focus:outline-none">
+                            <option value="Mañana (10:00 - 13:00)">Mañana (10:00 - 13:00)</option>
+                            <option value="Tarde (14:00 - 18:00)" selected>Tarde (14:00 - 18:00)</option>
+                            <option value="Noche (18:30 - 21:00)">Noche (18:30 - 21:00)</option>
+                            <option value="A coordinar por interno">A coordinar por interno</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1">Notas Especiales (Tallas Cosplay, Colores 3D, etc.)</label>
+                    <textarea id="order-notes" rows="2" placeholder="Ej: Figura 3D en color rojo, talla M para cosplay..."
+                              class="w-full px-3 py-2 rounded-xl retro-border-thin text-sm focus:outline-none focus:ring-2 focus:ring-panda-red"></textarea>
+                </div>
+
+                <div class="bg-panda-skyLight p-3.5 rounded-2xl retro-border-thin space-y-1">
+                    <div class="flex justify-between text-xs font-bold text-zinc-600">
+                        <span>Subtotal Productos:</span>
+                        <span id="cart-subtotal">$0</span>
+                    </div>
+                    <div class="flex justify-between text-xs font-bold text-zinc-600">
+                        <span>Envío / Delivery:</span>
+                        <span>A confirmar por WhatsApp</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-panda-dark pt-1 border-t border-zinc-300">
+                        <span>Total Estimado:</span>
+                        <span id="cart-total" class="text-panda-red">$0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-panda-green hover:bg-panda-greenDark text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl retro-btn flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-check" class="w-5 h-5 shrink-0"></i>
+                    <span>Agendar y Enviar por WhatsApp</span>
+                </button>
+            </form>
+
+            <div id="order-success-view" class="hidden space-y-4 text-center py-3">
+                <div class="w-14 h-14 bg-panda-green text-white rounded-2xl retro-border mx-auto flex items-center justify-center shadow-retro">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-pixel text-xs sm:text-sm text-panda-dark">¡PEDIDO AGENDADO!</h3>
+                <p class="text-xs text-zinc-600">
+                    Tu solicitud quedó guardada. Presiona el botón verde para abrir WhatsApp con tu pedido listo para enviar.
+                </p>
+
+                <div id="whatsapp-preview-text" class="bg-zinc-100 p-3 rounded-xl retro-border-thin text-left text-xs font-mono whitespace-pre-wrap max-h-48 overflow-y-auto"></div>
+
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full bg-panda-green hover:bg-panda-greenDark text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-xl retro-btn flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Enviar Pedido a +569 49297281</span>
+                </a>
+
+                <button type="button" onclick="resetAfterOrder()" class="w-full bg-white text-panda-dark font-bold text-xs py-2.5 rounded-xl retro-border-thin hover:bg-zinc-50">
+                    Seguir viendo el catálogo
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MODAL PANEL DE ADMINISTRADOR -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2.5 sm:p-5">
+        <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-3xl retro-border shadow-retro-lg flex flex-col overflow-hidden">
+            <div class="p-3.5 sm:p-5 bg-panda-yellow border-b-4 border-panda-dark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 bg-panda-dark text-panda-yellow rounded-xl flex items-center justify-center shrink-0">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-pixel text-[11px] sm:text-sm text-panda-dark truncate">ADMIN PANDA-GEEK</h2>
+                        <span class="text-xs font-bold text-zinc-800 block truncate">Gestión de Productos, Fotos y Pedidos</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 bg-white rounded-xl retro-border-thin flex items-center justify-center hover:bg-zinc-100 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto w-full text-center space-y-4 my-auto">
+                <div class="w-14 h-14 bg-panda-sky rounded-2xl retro-border mx-auto flex items-center justify-center shadow-retro">
+                    <i data-lucide="key-round" class="w-7 h-7 text-panda-dark"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-panda-dark">Acceso Administrador</h3>
+                    <p class="text-xs text-zinc-600 mt-1">Ingresa tu contraseña para editar el catálogo sincronizado en todos los dispositivos.</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase mb-1">Contraseña</label>
+                        <input type="password" id="admin-password-input" required placeholder="••••••••"
+                               class="w-full px-4 py-2.5 rounded-xl retro-border-thin focus:outline-none focus:ring-2 focus:ring-panda-red">
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs font-bold text-panda-red">Contraseña incorrecta.</p>
+                    <button type="submit" id="admin-login-btn" class="w-full bg-panda-red text-white font-extrabold text-sm py-3 rounded-xl retro-btn">
+                        Ingresar al Panel
+                    </button>
+                </form>
+            </div>
+
+            <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="bg-zinc-100 px-3 sm:px-6 pt-3 border-b-2 border-panda-dark flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+                        <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products"
+                                class="shrink-0 px-3 py-2 rounded-t-xl font-extrabold text-xs border-t-2 border-x-2 border-panda-dark bg-white text-panda-dark -mb-[2px]">
+                            📦 Productos y Fotos (<span id="admin-prod-count">0</span>)
+                        </button>
+                        <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders"
+                                class="shrink-0 px-3 py-2 rounded-t-xl font-extrabold text-xs border-t-2 border-x-2 border-transparent text-zinc-600 hover:text-panda-dark">
+                            📅 Pedidos Agendados (<span id="admin-orders-count">0</span>)
+                        </button>
+                        <button type="button" onclick="switchAdminTab('brand')" id="tab-btn-brand"
+                                class="shrink-0 px-3 py-2 rounded-t-xl font-extrabold text-xs border-t-2 border-x-2 border-transparent text-zinc-600 hover:text-panda-dark">
+                            🐼 Logo de la Tienda
+                        </button>
+                    </div>
+                    <button type="button" onclick="logoutAdmin()" class="text-xs font-bold text-panda-red hover:underline pb-2">
+                        Cerrar Sesión
+                    </button>
+                </div>
+
+                <div id="admin-tab-products" class="flex-1 overflow-y-auto p-4 sm:p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div id="product-form-card" class="lg:col-span-5 bg-panda-skyLight/60 p-4 rounded-2xl retro-border-thin h-fit space-y-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 id="product-form-title" class="font-extrabold text-sm sm:text-base text-panda-dark flex items-center gap-2">
+                                    <i data-lucide="plus-circle" class="w-4 h-4 text-panda-red"></i>
+                                    Agregar Producto
+                                </h3>
+                                <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold text-panda-red underline">
+                                    Cancelar edición
+                                </button>
+                            </div>
+
+                            <form id="product-form" onsubmit="saveProduct(event)" class="space-y-3">
+                                <input type="hidden" id="edit-product-id">
+
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase mb-1">Nombre del Producto *</label>
+                                    <input type="text" id="prod-name" required placeholder="Ej: Ramen Samyang Buldak Carbonara"
+                                           class="w-full px-3 py-2 rounded-xl retro-border-thin bg-white text-sm">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-xs font-extrabold uppercase mb-1">Categoría *</label>
+                                        <select id="prod-category" required class="w-full px-2.5 py-2 rounded-xl retro-border-thin bg-white text-xs font-bold">
+                                            <option value="Variedades de ramen">🍜 Variedades de ramen</option>
+                                            <option value="Snacks asiáticos">🍡 Snacks asiáticos</option>
+                                            <option value="Bebestibles variados">🥤 Bebestibles variados</option>
+                                            <option value="Ingredientes y productos a pedido">🥢 Ingredientes y productos a pedido</option>
+                                            <option value="Impresiones 3D">🖨️ Impresiones 3D</option>
+                                            <option value="Confección de cosplays">👘 Confección de cosplays</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-extrabold uppercase mb-1">Precio ($ CLP) *</label>
+                                        <input type="number" id="prod-price" required min="100" step="50" placeholder="Ej: 3500"
+                                               class="w-full px-3 py-2 rounded-xl retro-border-thin bg-white text-sm">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase mb-1">Disponibilidad *</label>
+                                    <select id="prod-status" required class="w-full px-3 py-2 rounded-xl retro-border-thin bg-white text-xs sm:text-sm font-bold">
+                                        <option value="En stock">🟢 En stock</option>
+                                        <option value="A pedido">🟡 A pedido</option>
+                                    </select>
+                                </div>
+
+                                <div class="bg-white p-3 rounded-xl retro-border-thin space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <label class="block text-xs font-extrabold uppercase text-panda-dark">Foto del Producto *</label>
+                                        <button type="button" id="clear-image-btn" onclick="clearProductImage()" class="hidden text-[11px] font-bold text-panda-red underline">
+                                            Quitar foto
+                                        </button>
+                                    </div>
+
+                                    <div class="relative w-full h-36 bg-zinc-100 rounded-lg border-2 border-dashed border-zinc-300 flex items-center justify-center overflow-hidden">
+                                        <img id="image-preview" src="" alt="Vista previa" class="hidden w-full h-full object-cover">
+                                        <div id="image-placeholder" class="text-center p-3">
+                                            <i data-lucide="image-plus" class="w-7 h-7 text-zinc-400 mx-auto mb-1"></i>
+                                            <p class="text-[11px] text-zinc-500 font-medium">Sube una foto desde tu teléfono o PC</p>
+                                        </div>
+                                    </div>
+
+                                    <label class="cursor-pointer w-full bg-panda-sky hover:bg-sky-200 text-panda-dark font-extrabold text-xs py-2 px-3 rounded-lg retro-border-thin flex items-center justify-center gap-2 transition">
+                                        <i data-lucide="camera" class="w-4 h-4"></i>
+                                        <span>Subir Foto desde Dispositivo</span>
+                                        <input type="file" id="prod-image-file" accept="image/*" onchange="handleProductImageUpload(event)" class="hidden">
+                                    </label>
+
+                                    <input type="text" id="prod-image-url" placeholder="O pega aquí una URL de imagen..." oninput="handleProductImageUrlInput(this.value)"
+                                           class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-300 text-xs">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase mb-1">Descripción *</label>
+                                    <textarea id="prod-desc" rows="2" required placeholder="Sabor, peso, detalles de impresión 3D o medidas..."
+                                              class="w-full px-3 py-2 rounded-xl retro-border-thin bg-white text-sm"></textarea>
+                                </div>
+
+                                <button type="submit" id="save-product-btn" class="w-full bg-panda-green hover:bg-panda-greenDark text-white font-extrabold text-xs sm:text-sm py-3 rounded-xl retro-btn flex items-center justify-center gap-2">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span id="save-product-btn-text">Guardar en el Catálogo</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-extrabold text-sm sm:text-base text-panda-dark">Catálogo Publicado</h3>
+                                    <span class="text-xs text-zinc-500">Edita, cambia stock o elimina productos</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="exportCatalogJSON()" class="px-2.5 py-1.5 bg-white hover:bg-zinc-100 rounded-lg border border-panda-dark text-xs font-bold">
+                                        Exportar JSON
+                                    </button>
+                                    <label class="cursor-pointer px-2.5 py-1.5 bg-panda-sky hover:bg-sky-200 rounded-lg border border-panda-dark text-xs font-bold">
+                                        Importar JSON
+                                        <input type="file" accept="application/json" onchange="importCatalogJSON(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="admin-products-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-tab-orders" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg text-panda-dark">Pedidos Agendados</h3>
+                        <p class="text-xs text-zinc-600">Gestiona el estado de entrega y responde directo por WhatsApp.</p>
+                    </div>
+                    <div id="admin-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <div id="admin-tab-brand" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+                    <div class="max-w-lg mx-auto bg-panda-skyLight/60 p-5 rounded-2xl retro-border-thin space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div id="admin-logo-preview" class="w-20 h-20 bg-white rounded-2xl retro-border-thin overflow-hidden flex items-center justify-center shrink-0"></div>
+                            <div>
+                                <h3 class="font-extrabold text-base text-panda-dark">Logo Oficial PANDA-GEEK</h3>
+                                <p class="text-xs text-zinc-600 mt-1 leading-relaxed">
+                                    El logo que subas aquí se sincroniza en todos los dispositivos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <label class="cursor-pointer w-full bg-panda-yellow hover:bg-panda-yellowDark text-panda-dark font-extrabold text-xs py-3 px-4 rounded-xl retro-btn flex items-center justify-center gap-2">
+                                <i data-lucide="image-up" class="w-4 h-4"></i>
+                                <span>Subir Logo Personalizado</span>
+                                <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden">
+                            </label>
+
+                            <button type="button" onclick="restoreOfficial8BitLogo()"
+                                    class="w-full bg-white hover:bg-zinc-100 text-panda-dark font-bold text-xs py-2.5 px-4 rounded-xl retro-border-thin flex items-center justify-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Restaurar Logo Oficial PANDA-GEEK</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
